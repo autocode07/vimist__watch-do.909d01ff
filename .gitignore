@@ -1,0 +1,13 @@
+# Editor
+*.swp
+
+# Python
+__pycache__
+*.pyc
+*.egg-info
+
+# Documentation
+docs/_build
+
+# Test Coverage
+.coverage

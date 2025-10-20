@@ -99,7 +99,7 @@ class DoerManager:
                 # Parse the doer name and command out of the string
                 doer_name = command[:token_position]
                 doer_name = doer_name.title().replace(' ', '')
-                command_part = command[token_position+len(token):]
+                command_part = command[len(token)+token_position:]
 
                 # Dynamically load the doer
                 try:

@@ -101,13 +101,6 @@ class DoerManager:
                 doer_name = doer_name.title().replace(' ', '')
                 command_part = command[token_position+len(token):]
 
-                # Dynamically load the doer
-                try:
-                    doers_package = import_module('.doers', 'watch_do')
-                    doer = getattr(doers_package, doer_name)
-                except AttributeError:
-                    raise UnknownDoer(doer_name)
-
                 # Create the doer and append it to our list
                 doers.append(doer(command_part))
             else:

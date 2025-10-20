@@ -94,6 +94,9 @@ class DoerManager:
         doers = []
         for command in commands:
             if token in command:
+                # Use the default doer for our command
+                doers.append(self.default_doer(command))
+            else:
                 token_position = command.find(token)
 
                 # Parse the doer name and command out of the string
@@ -110,9 +113,6 @@ class DoerManager:
 
                 # Create the doer and append it to our list
                 doers.append(doer(command_part))
-            else:
-                # Use the default doer for our command
-                doers.append(self.default_doer(command))
 
         return doers
 

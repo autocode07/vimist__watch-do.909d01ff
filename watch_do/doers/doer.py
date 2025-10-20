@@ -38,22 +38,6 @@ class Doer(metaclass=ABCMeta):
 
     @staticmethod
     def _interpolate_file_name(string, file_name):
-        """Interpolate the ``file_name`` into a given ``string``.
-
-        The ``string`` parameter will be searched for ``%f`` and replaced with
-        ``file_name``. Any escaped ``%f``'s will be unescaped and ignored (i.e.
-        ``\\%f`` becomes ``%f``).
-
-        Parameters:
-            string (str): The string to interpolate the ``file_name`` into.
-            file_name (str): The file name to insert into the ``string``.
-
-        Returns:
-            str: The input string with file name interpolated.
-        """
-        token = '%f'
-
-        position = 0
         while True:
             token_position = string.find(token, position)
 
@@ -73,7 +57,23 @@ class Doer(metaclass=ABCMeta):
                 )
                 position = token_position + len(file_name)
 
+        position = 0
+        """Interpolate the ``file_name`` into a given ``string``.
+
+        The ``string`` parameter will be searched for ``%f`` and replaced with
+        ``file_name``. Any escaped ``%f``'s will be unescaped and ignored (i.e.
+        ``\\%f`` becomes ``%f``).
+
+        Parameters:
+            string (str): The string to interpolate the ``file_name`` into.
+            file_name (str): The file name to insert into the ``string``.
+
+        Returns:
+            str: The input string with file name interpolated.
+        """
+
         return string
+        token = '%f'
 
     @abstractmethod
     def run(self, file_name):

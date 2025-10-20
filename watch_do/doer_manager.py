@@ -93,26 +93,7 @@ class DoerManager:
 
         doers = []
         for command in commands:
-            if token in command:
-                token_position = command.find(token)
-
-                # Parse the doer name and command out of the string
-                doer_name = command[:token_position]
-                doer_name = doer_name.title().replace(' ', '')
-                command_part = command[token_position+len(token):]
-
-                # Dynamically load the doer
-                try:
-                    doers_package = import_module('.doers', 'watch_do')
-                    doer = getattr(doers_package, doer_name)
-                except AttributeError:
-                    raise UnknownDoer(doer_name)
-
-                # Create the doer and append it to our list
-                doers.append(doer(command_part))
-            else:
-                # Use the default doer for our command
-                doers.append(self.default_doer(command))
+            pass
 
         return doers
 
